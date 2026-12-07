@@ -1,0 +1,158 @@
+{
+  "python": "3.12.13",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.35",
+  "runtime": "Kaggle",
+  "cuda": true,
+  "device": "Tesla T4",
+  "packages": {
+    "tabpfn": "9.2.0",
+    "tabpfn-client": "0.7.1",
+    "scikit-learn": "1.6.1",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "xgboost": "3.2.0",
+    "lightgbm": "4.6.0",
+    "catboost": "1.2.10",
+    "torch": "2.10.0+cu128"
+  },
+  "raw_csv": "/kaggle/input/datasets/amirinho661/vlst-figshare-7409606/VLST.csv",
+  "raw_csv_sha256": "0b8cf3da4064496a6702b0d0b5736e80306a2b8c141f9d8a9d896cbfab00d93e",
+  "arms": [
+    "Logistic Regression",
+    "Random Forest",
+    "XGBoost",
+    "LightGBM",
+    "CatBoost",
+    "TabPFN thinking v3.5 micro",
+    "TabPFN v3",
+    "TabPFN v3.5"
+  ],
+  "tabpfn_local_versions_requested": [
+    "v3",
+    "v3.5"
+  ],
+  "tabpfn_local_checkpoints": {
+    "TabPFN v3": "/root/.cache/tabpfn/tabpfn-v3-classifier-v3_default.ckpt",
+    "TabPFN v3.5": "/root/.cache/tabpfn/tabpfn-v3.5-20260909.safetensors"
+  },
+  "tabpfn_thinking_versions_requested": [
+    "v3.5"
+  ],
+  "tabpfn_thinking_models": {
+    "TabPFN thinking v3.5 micro": "v3.5_default"
+  },
+  "tabpfn_thinking_settings": {
+    "thinking_mode": true,
+    "thinking_effort": "high",
+    "thinking_metric": "average_precision",
+    "random_state": 42
+  },
+  "tabpfn_thinking_effort_by_version": {
+    "v3.5": "micro"
+  },
+  "tabpfn_token_budget": 7500000,
+  "tabpfn_thinking_quotes": {
+    "TabPFN thinking v3.5 micro": 6767915
+  },
+  "analysis_variant": "r3_residual_tuned",
+  "drop_followup_medications": true,
+  "recompute_egfr_from_creatinine": true,
+  "egfr_recompute_summary": {
+    "equation": "CKD-EPI 2009 (no race term), Cre umol/L / 88.4",
+    "n_recorded_within_1": 2287,
+    "recorded_mean": 119.60035101253615,
+    "recomputed_mean": 91.90295081967213
+  },
+  "dropped_features": [
+    "NO.",
+    "Name",
+    "Time since stent implantation",
+    "WBC",
+    "Aspirin",
+    "Clopidogrel",
+    "Ticagrelor",
+    "DAPT",
+    "CaI"
+  ],
+  "clinical_quantization": {
+    "Cre": {
+      "places": 0,
+      "n_changed": 3063
+    },
+    "CaI": {
+      "places": 2,
+      "n_changed": 32
+    },
+    "Fiberinogen": {
+      "places": 1,
+      "n_changed": 4369
+    },
+    "Fast-Glu": {
+      "places": 1,
+      "n_changed": 4346
+    }
+  },
+  "r3_residual_artefacts": true,
+  "r3_cai_handling": "drop",
+  "residual_artefact_summary": {
+    "cai_handling": "drop",
+    "dropped": [
+      "CaI"
+    ],
+    "cai_0034_rows": 30,
+    "lv_bin_mm": 5
+  },
+  "tune_classics": true,
+  "tuning_n_iter": 20,
+  "tuning_scoring": "average_precision",
+  "classic_search_spaces": {
+    "Logistic Regression": {
+      "clf__C": "<scipy.stats._distn_infrastructure.rv_continuous_frozen object at 0x7b0ea47e35f0>"
+    },
+    "Random Forest": {
+      "clf__n_estimators": "[200, 500]",
+      "clf__max_depth": "[None, 4, 6, 8, 12]",
+      "clf__min_samples_leaf": "[1, 2, 5, 10, 20]",
+      "clf__max_features": "['sqrt', 0.3, 0.5]"
+    },
+    "XGBoost": {
+      "clf__n_estimators": "[100, 300, 600]",
+      "clf__max_depth": "[2, 3, 4, 6]",
+      "clf__learning_rate": "<scipy.stats._distn_infrastructure.rv_continuous_frozen object at 0x7b0ea47e38c0>",
+      "clf__subsample": "[0.6, 0.8, 1.0]",
+      "clf__colsample_bytree": "[0.5, 0.8, 1.0]",
+      "clf__min_child_weight": "[1, 3, 5, 10]",
+      "clf__reg_lambda": "<scipy.stats._distn_infrastructure.rv_continuous_frozen object at 0x7b0ea47e3950>"
+    },
+    "LightGBM": {
+      "clf__n_estimators": "[100, 300, 600]",
+      "clf__num_leaves": "[7, 15, 31, 63]",
+      "clf__learning_rate": "<scipy.stats._distn_infrastructure.rv_continuous_frozen object at 0x7b0ea47e3a10>",
+      "clf__min_child_samples": "[5, 10, 20, 40]",
+      "clf__subsample": "[0.6, 0.8, 1.0]",
+      "clf__subsample_freq": "[1]",
+      "clf__colsample_bytree": "[0.5, 0.8, 1.0]",
+      "clf__reg_lambda": "<scipy.stats._distn_infrastructure.rv_continuous_frozen object at 0x7b0ea47e3b60>"
+    },
+    "CatBoost": {
+      "clf__iterations": "[300, 600, 1000]",
+      "clf__depth": "[3, 4, 6, 8]",
+      "clf__learning_rate": "<scipy.stats._distn_infrastructure.rv_continuous_frozen object at 0x7b0ea47e3cb0>",
+      "clf__l2_leaf_reg": "[1, 3, 5, 10]"
+    }
+  },
+  "tuning_tiers": {
+    "tuned": [
+      "Logistic Regression",
+      "Random Forest",
+      "XGBoost",
+      "LightGBM",
+      "CatBoost",
+      "TabPFN thinking v3.5 micro"
+    ],
+    "untuned": [
+      "TabPFN v3",
+      "TabPFN v3.5"
+    ]
+  }
+}
