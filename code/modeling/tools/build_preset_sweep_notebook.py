@@ -51,14 +51,11 @@ import matplotlib
 import matplotlib.pyplot as plt
 import pandas as pd
 
-# Priority order: the permissive matrix and the two LV checks answer the main question;
-# the index-anchored matrix, the artefact-only negative control and the R1 split follow.
-# Presets already finished in an attached earlier version are skipped. Delete names to
-# run fewer.
-PRESET_ORDER = [
-    "permissive", "r3_lveven", "r3_lvraw", "r1_meds_only",
-    "r3_anchored", "artefact_only", "r1_egfr_only",
-]
+# Reviewer checks: the R3 rerun stores the equalised refit's out-of-fold predictions, and
+# the landmark run scores VLST within 1,241 days. The Dec 2026 sweep ran "permissive",
+# "r3_lveven", "r3_lvraw", "r1_meds_only", "r3_anchored", "artefact_only" and
+# "r1_egfr_only". Presets already finished in an attached earlier version are skipped.
+PRESET_ORDER = ["r3", "r3_landmark"]
 SESSION_HOURS = 12.0    # Kaggle GPU session limit
 HOURS_PER_PRESET = 2.8  # 19 Nov run without the hosted arm took 2.5 h; margin added
 RUN_EQUALISATION = True  # precision-equalisation refit, about 3 min per preset
